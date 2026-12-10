@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invitación Promoción SHANHET - 5B</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;600;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --navy-dark: #0a1f44;
+            --royal-blue: #15439c;
+            --sky-blue: #6ea8fe;
+            --pastel-blue: #dceafe;
+            --gold: #d4af37;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at top, #bae6fd, #e0f2fe, #93c5fd);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 10px;
+            color: var(--navy-dark);
+            overflow-x: hidden;
+        }
+
+        #sparkles-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+
+        .sparkle {
+            position: absolute;
+            color: var(--royal-blue);
+            opacity: 0.6;
+            animation: twinkle 3s infinite ease-in-out;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { transform: scale(0.5) rotate(0deg); opacity: 0.2; }
+            50% { transform: scale(1.2) rotate(45deg); opacity: 0.9; }
+        }
+
+        .music-control {
+            position: fixed; top: 15px; right: 15px; z-index: 100;
+            background: var(--navy-dark); color: white;
+            border: 2px solid var(--gold); padding: 8px 15px;
+            border-radius: 30px; cursor: pointer; font-size: 0.85rem;
+            font-weight: 600; display: flex; align-items: center; gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+
+        .invitation-card {
+            position: relative; z-index: 1; width: 100%; max-width: 580px;
+            background: linear-gradient(180deg, #eff6ff 0%, #ffffff 30%, #eff6ff 75%, #dbeafe 100%);
+            border-radius: 24px;
+            box-shadow: 0 20px 50px rgba(10, 31, 68, 0.25);
+            border: 4px solid #ffffff;
+            overflow: hidden; text-align: center;
+        }
+
+        .wave-top {
+            height: 35px;
+            background: linear-gradient(90deg, var(--royal-blue), var(--sky-blue), var(--royal-blue));
+            border-bottom-left-radius: 50% 20px;
+            border-bottom-right-radius: 50% 20px;
+        }
+
+        .header-section { padding: 15px 20px 5px; position: relative; }
+
+        .grad-cap-badge {
+            display: inline-block; font-size: 2.5rem; color: var(--navy-dark);
+            text-shadow: 2px 2px 0px var(--gold); margin-bottom: -10px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .script-title {
+            font-family: 'Great Vibes', cursive; font-size: 4rem;
+            color: var(--navy-dark); font-weight: 400; line-height: 1;
+        }
+
+        .heart-divider { color: var(--royal-blue); font-size: 1.2rem; font-weight: bold; margin: 2px 0; }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif; font-style: italic;
+            font-size: 1.15rem; font-weight: 600;
+        }
+
+        .promo-title-wrapper {
+            position: relative; margin: 10px 0;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .crown-icon {
+            position: absolute; top: -18px; right: 12%; font-size: 1.8rem;
+            color: var(--gold); transform: rotate(20deg);
+            animation: float 3.5s ease-in-out infinite 0.5s;
+        }
+
+        .main-promo-name {
+            font-size: 3.3rem; font-weight: 800; letter-spacing: 3px;
+            background: linear-gradient(180deg, #2563eb 0%, #0a1f44 100%);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 3px 0px #93c5fd) drop-shadow(0px 5px 4px rgba(10,31,68,0.3));
+        }
+
+        .grade-badge {
+            position: relative; background: radial-gradient(circle, #ffffff, #dbeafe);
+            border: 3px solid var(--royal-blue); font-weight: 800; font-size: 1.3rem;
+            width: 54px; height: 54px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            margin-left: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .ribbon-bow { position: absolute; bottom: -12px; color: var(--royal-blue); font-size: 1.2rem; }
+
+        .motto {
+            font-family: 'Playfair Display', serif; font-style: italic;
+            font-size: 1.1rem; margin-top: 5px; line-height: 1.3;
+        }
+
+        .collage-section { padding: 15px 20px; }
+
+        .photo-grid {
+            position: relative; display: grid; grid-template-columns: 1fr 1fr;
+            gap: 12px; max-width: 480px; margin: 0 auto;
+        }
+
+        .polaroid {
+            background: #ffffff; padding: 6px 6px 14px 6px; border-radius: 4px;
+            box-shadow: 0 6px 15px rgba(10, 31, 68, 0.2); border: 1px solid #cbd5e1;
+            transition: transform 0.3s ease;
+        }
+
+        .polaroid img { width: 100%; height: 135px; object-fit: cover; display: block; border-radius: 2px; }
+        .p-1 { transform: rotate(-3deg); }
+        .p-2 { transform: rotate(2.5deg); }
+        .p-3 { transform: rotate(2deg); }
+        .p-4 { transform: rotate(-2.5deg); }
+        .polaroid:hover { transform: scale(1.08) rotate(0deg); z-index: 10; }
+
+        .center-bow {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            background: var(--sky-blue); border: 2px solid #ffffff;
+            width: 42px; height: 42px; border-radius: 50%;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 1.3rem; z-index: 5; box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+
+        .details-section { padding: 10px 20px 25px; }
+        .invite-text { font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.05rem; margin-bottom: 12px; }
+
+        .single-pass-banner {
+            background: var(--pastel-blue); border: 1.5px dashed var(--royal-blue);
+            padding: 8px 12px; border-radius: 10px; font-size: 0.85rem;
+            margin-bottom: 15px; display: inline-block;
+        }
+
+        .info-boxes { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 20px; }
+
+        .info-card {
+            background: #ffffff; border: 2px solid var(--royal-blue); border-radius: 14px;
+            padding: 10px 14px; display: flex; align-items: center; gap: 10px;
+            text-align: left; flex: 1 1 150px;
+        }
+
+        .info-card i { font-size: 1.5rem; color: var(--navy-dark); }
+        .info-card strong { display: block; font-size: 0.85rem; color: var(--royal-blue); }
+        .info-card span { font-size: 0.82rem; font-weight: 600; }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, var(--navy-dark), var(--royal-blue));
+            color: #ffffff; border: 2px solid var(--gold); padding: 15px 30px;
+            font-size: 1.1rem; font-weight: 700; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(21, 67, 156, 0.35);
+            animation: pulse 2s infinite;
+        }
+
+        .footer-banner {
+            background: var(--navy-dark); color: #ffffff; padding: 16px 20px;
+            font-family: 'Playfair Display', serif; font-style: italic;
+            font-size: 1.15rem; border-top: 3px solid var(--gold);
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(21, 67, 156, 0.6); }
+            70% { box-shadow: 0 0 0 12px rgba(21, 67, 156, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(21, 67, 156, 0); }
+        }
+
+        /* Modales */
+        .modal {
+            display: none; position: fixed; z-index: 200; left: 0; top: 0;
+            width: 100%; height: 100%; background-color: rgba(10, 31, 68, 0.75);
+            backdrop-filter: blur(4px); justify-content: center; align-items: center; padding: 15px;
+        }
+
+        .modal-content {
+            background: #ffffff; padding: 25px; border-radius: 20px;
+            width: 100%; max-width: 420px; position: relative;
+            border: 3px solid var(--royal-blue); text-align: left;
+        }
+
+        .modal-content.admin-panel { max-width: 720px; }
+        .close-modal { position: absolute; top: 12px; right: 18px; font-size: 1.6rem; cursor: pointer; }
+        .modal-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; text-align: center; margin-bottom: 5px; }
+        .modal-subtitle { text-align: center; font-size: 0.9rem; color: var(--royal-blue); margin-bottom: 18px; }
+
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-weight: 600; font-size: 0.85rem; margin-bottom: 5px; }
+        .form-group input, .form-group select, #admin-pass {
+            width: 100%; padding: 10px 12px; border: 1.5px solid #93c5fd;
+            border-radius: 8px; font-family: inherit; font-size: 0.95rem;
+        }
+
+        .btn-submit {
+            width: 100%; background: var(--royal-blue); color: white; border: none;
+            padding: 12px; border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 8px;
+        }
+        .btn-submit:disabled { background: #94a3b8; cursor: not-allowed; }
+
+        .hidden { display: none !important; }
+        #success-message { text-align: center; padding: 15px 0; color: #15803d; }
+        #success-message i { font-size: 3rem; margin-bottom: 10px; }
+
+        .admin-lock {
+            position: fixed; bottom: 12px; right: 12px;
+            background: rgba(10, 31, 68, 0.5); color: white; border: none;
+            width: 36px; height: 36px; border-radius: 50%; cursor: pointer; z-index: 100;
+        }
+
+        .admin-stats { display: flex; justify-content: space-between; align-items: center; margin: 15px 0; flex-wrap: wrap; gap: 10px; }
+        .btn-export { background: #15803d; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+        .table-wrapper { max-height: 300px; overflow-y: auto; border: 1px solid #cbd5e1; border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+        th, td { padding: 10px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+        th { background: var(--navy-dark); color: white; position: sticky; top: 0; }
+    </style>
+</head>
+<body>
+
+    <div id="sparkles-container"></div>
+
+    <button id="music-btn" class="music-control">
+        <i class="fas fa-volume-mute" id="music-icon"></i>
+        <span id="music-text">Activar Música</span>
+    </button>
+    <audio id="bg-music" loop>
+        <source src="musica.mpeg" type="audio/mpeg">
+    </audio>
+
+    <main class="invitation-card">
+        <div class="wave-top"></div>
+
+        <header class="header-section">
+            <div class="grad-cap-badge"><i class="fas fa-graduation-cap"></i></div>
+            <h2 class="script-title">Invitación</h2>
+            <div class="heart-divider">♡</div>
+            <p class="subtitle">A nuestra ceremonia de promoción</p>
+
+            <div class="promo-title-wrapper">
+                <span class="crown-icon"><i class="fas fa-crown"></i></span>
+                <h1 class="main-promo-name">SHANHET</h1>
+                <div class="grade-badge">
+                    <span>5B</span>
+                    <div class="ribbon-bow"><i class="fas fa-ribbon"></i></div>
+                </div>
+            </div>
+
+            <blockquote class="motto">
+                “Siempre hermanas aunque <br> nuestra historia esté terminando”
+            </blockquote>
+            <div class="heart-divider">♡</div>
+        </header>
+
+        <section class="collage-section">
+            <div class="photo-grid">
+                <div class="polaroid p-1"><img src="n1.jpeg" alt="Foto 1" onerror="this.src='https://via.placeholder.com/300x200/1e40af/ffffff?text=Foto+1'"></div>
+                <div class="polaroid p-2"><img src="n2.jpeg" alt="Foto 2" onerror="this.src='https://via.placeholder.com/300x200/1e40af/ffffff?text=Foto+2'"></div>
+                <div class="center-bow"><i class="fas fa-ribbon"></i></div>
+                <div class="polaroid p-3"><img src="n3.jpeg" alt="Foto 3" onerror="this.src='https://via.placeholder.com/300x200/1e40af/ffffff?text=Foto+3'"></div>
+                <div class="polaroid p-4"><img src="n4.jpeg" alt="Foto 4" onerror="this.src='https://via.placeholder.com/300x200/1e40af/ffffff?text=Foto+4'"></div>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <p class="invite-text">
+                Por esta razón, tenemos el honor de invitarte <br>
+                a ser parte de este momento tan especial.
+            </p>
+
+            <div class="single-pass-banner">
+                <i class="fas fa-ticket-alt"></i> INVITACIÓN PERSONAL — VÁLIDO POR <strong>1 SOLO PASE</strong>
+            </div>
+
+            <div class="info-boxes">
+                <div class="info-card">
+                    <i class="far fa-calendar-alt"></i>
+                    <div><strong>Día:</strong><span>17 de Diciembre del 2026</span></div>
+                </div>
+                <div class="info-card">
+                    <i class="far fa-clock"></i>
+                    <div><strong>Hora:</strong><span>7:00 p.m.</span></div>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div><strong>Lugar:</strong><span>Local “La Kascada” - Cajabamba</span></div>
+                </div>
+            </div>
+
+            <button id="open-rsvp-btn" class="btn-confirm">
+                <i class="fas fa-check-circle"></i> Confirmar mi Asistencia
+            </button>
+        </section>
+
+        <footer class="footer-banner">
+            <p>¡Tu presencia hará aún más especial nuestra despedida! ♡</p>
+        </footer>
+    </main>
+
+    <!-- MODAL: Confirmación de Asistencia -->
+    <div id="rsvp-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-rsvp">&times;</span>
+            <h3 class="modal-title">Confirmar Asistencia</h3>
+            <p class="modal-subtitle">Pase personal válido para <strong>1 persona</strong></p>
+
+            <form id="rsvp-form">
+                <div class="form-group">
+                    <label for="nombres">Nombres:</label>
+                    <input type="text" id="nombres" required placeholder="Ej. María Elena">
+                </div>
+
+                <div class="form-group">
+                    <label for="apellidos">Apellidos:</label>
+                    <input type="text" id="apellidos" required placeholder="Ej. Rodríguez Pérez">
+                </div>
+
+                <div class="form-group">
+                    <label for="relacion">Relación con las estudiantes:</label>
+                    <select id="relacion" required>
+                        <option value="" disabled selected>Seleccione su relación...</option>
+                        <option value="Profesor">Profesor</option>
+                        <option value="Director">Director</option>
+                        <option value="Pariente de la alumna">Pariente de la alumna</option>
+                        <option value="Pareja de promoción">Pareja de promoción</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-submit">Confirmar mi Pase (1 Persona)</button>
+            </form>
+
+            <div id="success-message" class="hidden">
+                <i class="fas fa-check-circle"></i>
+                <h4>¡Asistencia Confirmada!</h4>
+                <p>Tus datos ya están en la lista oficial de la administradora. ¡Te esperamos!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Candado para Administradora -->
+    <button id="admin-access-btn" class="admin-lock" title="Panel de Administradora">
+        <i class="fas fa-lock"></i>
+    </button>
+
+    <!-- MODAL: Lista de la Administradora -->
+    <div id="admin-modal" class="modal">
+        <div class="modal-content admin-panel">
+            <span class="close-modal" id="close-admin">&times;</span>
+            <h3 class="modal-title">Lista Oficial de Asistentes</h3>
+            
+            <div id="admin-login">
+                <p style="margin-bottom:8px;">Clave de administradora (<strong></strong>):</p>
+                <input type="password" id="admin-pass" placeholder="Contraseña">
+                <button id="login-btn" class="btn-submit">Ver Lista de Invitados</button>
+            </div>
+
+            <div id="admin-dashboard" class="hidden">
+                <div class="admin-stats">
+                    <span>Total Pases Confirmados: <strong id="total-count">0</strong></span>
+                    <button id="export-csv-btn" class="btn-export"><i class="fas fa-file-excel"></i> Descargar Excel</button>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombres</th>
+                                <th>Apellidos</th>
+                                <th>Relación</th>
+                                <th>Pases</th>
+                            </tr>
+                        </thead>
+                        <tbody id="guests-list"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT UNIDO -->
+    <script>
+        // PEGA AQUÍ LA URL QUE COPIASTE DE GOOGLE APPS SCRIPT:
+        const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWF7WzXUl6CVchhKp9R6bxBMRrztMAWMLV-nwnmF2i4aVu5rbr-nXjcLrw_Q5MXz0N/exec";
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Destellos animados
+            const sparklesContainer = document.getElementById('sparkles-container');
+            for (let i = 0; i < 25; i++) {
+                const star = document.createElement('div');
+                star.classList.add('sparkle');
+                star.innerHTML = '✦';
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.top = Math.random() * 100 + 'vh';
+                star.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                star.style.animationDelay = (Math.random() * 3) + 's';
+                sparklesContainer.appendChild(star);
+            }
+
+            // 2. Música de fondo
+            const musicBtn = document.getElementById('music-btn');
+            const musicIcon = document.getElementById('music-icon');
+            const musicText = document.getElementById('music-text');
+            const bgMusic = document.getElementById('bg-music');
+            let isPlaying = false;
+            let synthInterval = null;
+
+            function playFallbackMelody() {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 659.25];
+                let step = 0;
+                synthInterval = setInterval(() => {
+                    if (!isPlaying) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(notes[step % notes.length], audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.2);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 1.2);
+                    step++;
+                }, 900);
+            }
+
+            musicBtn.addEventListener('click', () => {
+                if (!isPlaying) {
+                    bgMusic.play().then(() => { isPlaying = true; }).catch(() => {
+                        isPlaying = true;
+                        playFallbackMelody();
+                    });
+                    musicIcon.className = 'fas fa-volume-up';
+                    musicText.textContent = 'Pausar Música';
+                } else {
+                    bgMusic.pause();
+                    isPlaying = false;
+                    if (synthInterval) clearInterval(synthInterval);
+                    musicIcon.className = 'fas fa-volume-mute';
+                    musicText.textContent = 'Activar Música';
+                }
+            });
+
+            // 3. Formulario de Confirmación
+            const rsvpModal = document.getElementById('rsvp-modal');
+            const openRsvpBtn = document.getElementById('open-rsvp-btn');
+            const closeRsvpBtn = document.getElementById('close-rsvp');
+            const rsvpForm = document.getElementById('rsvp-form');
+            const submitBtn = document.getElementById('submit-btn');
+            const successMsg = document.getElementById('success-message');
+
+            let localGuests = JSON.parse(localStorage.getItem('shanhet_guests')) || [];
+
+            openRsvpBtn.addEventListener('click', () => {
+                rsvpModal.style.display = 'flex';
+                if (!isPlaying) musicBtn.click();
+            });
+
+            closeRsvpBtn.addEventListener('click', () => rsvpModal.style.display = 'none');
+
+            rsvpForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                submitBtn.disabled = true;
+                submitBtn.textContent = "Registrando pase...";
+
+                const datosInvitado = {
+                    nombres: document.getElementById('nombres').value.trim(),
+                    apellidos: document.getElementById('apellidos').value.trim(),
+                    relacion: document.getElementById('relacion').value,
+                    pases: 1
+                };
+
+                // Guardar localmente como respaldo
+                localGuests.push(datosInvitado);
+                localStorage.setItem('shanhet_guests', JSON.stringify(localGuests));
+
+                // Enviar a Google Sheets (Lista centralizada de la administradora)
+                if (GOOGLE_SCRIPT_URL.startsWith("https://")) {
+                    try {
+                        await fetch(GOOGLE_SCRIPT_URL, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(datosInvitado)
+                        });
+                    } catch (error) {
+                        console.error("Error al enviar a Google Sheets:", error);
+                    }
+                }
+
+                rsvpForm.classList.add('hidden');
+                successMsg.classList.remove('hidden');
+            });
+
+            // 4. Panel de Administradora
+            const adminModal = document.getElementById('admin-modal');
+            const adminBtn = document.getElementById('admin-access-btn');
+            const closeAdmin = document.getElementById('close-admin');
+            const loginBtn = document.getElementById('login-btn');
+            const adminLoginDiv = document.getElementById('admin-login');
+            const adminDashboard = document.getElementById('admin-dashboard');
+            const guestsList = document.getElementById('guests-list');
+            const totalCount = document.getElementById('total-count');
+            const exportCsvBtn = document.getElementById('export-csv-btn');
+            let currentGuestsData = [];
+
+            adminBtn.addEventListener('click', () => adminModal.style.display = 'flex');
+            closeAdmin.addEventListener('click', () => adminModal.style.display = 'none');
+
+            loginBtn.addEventListener('click', async () => {
+                const pass = document.getElementById('admin-pass').value;
+                if (pass !== 'shanhet2026') {
+                    alert('Contraseña incorrecta');
+                    return;
+                }
+
+                adminLoginDiv.classList.add('hidden');
+                adminDashboard.classList.remove('hidden');
+                guestsList.innerHTML = '<tr><td colspan="5">Cargando lista oficial...</td></tr>';
+
+                if (GOOGLE_SCRIPT_URL.startsWith("https://")) {
+                    try {
+                        const res = await fetch(GOOGLE_SCRIPT_URL);
+                        currentGuestsData = await res.json();
+                    } catch (e) {
+                        currentGuestsData = localGuests;
+                    }
+                } else {
+                    currentGuestsData = localGuests;
+                }
+
+                renderTable(currentGuestsData);
+            });
+
+            function renderTable(lista) {
+                guestsList.innerHTML = '';
+                totalCount.textContent = lista.length;
+
+                if (lista.length === 0) {
+                    guestsList.innerHTML = '<tr><td colspan="5">Aún no hay confirmaciones registradas.</td></tr>';
+                    return;
+                }
+
+                lista.forEach((guest, index) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${index + 1}</td>
+                        <td>${guest.nombres}</td>
+                        <td>${guest.apellidos}</td>
+                        <td>${guest.relacion}</td>
+                        <td><strong>1</strong></td>
+                    `;
+                    guestsList.appendChild(tr);
+                });
+            }
+
+            exportCsvBtn.addEventListener('click', () => {
+                if (currentGuestsData.length === 0) return alert('No hay datos para exportar.');
+                let csv = "data:text/csv;charset=utf-8,N°,Nombres,Apellidos,Relacion,Pases\n";
+                currentGuestsData.forEach((g, i) => {
+                    csv += `${i + 1},"${g.nombres}","${g.apellidos}","${g.relacion}",1\n`;
+                });
+                const link = document.createElement("a");
+                link.setAttribute("href", encodeURI(csv));
+                link.setAttribute("download", "Lista_Oficial_SHANHET_5B.csv");
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+            });
+        });
+    </script>
+</body>
+</html>
